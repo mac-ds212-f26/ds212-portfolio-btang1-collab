@@ -1,0 +1,89 @@
+session_id,date,start_time,app,category,duration_min,day_type,is_simulated
+S001,2026-10-19,09:00,Class materials,Classes,49,Weekday,True
+S002,2026-10-19,11:00,Class materials,Classes,65,Weekday,True
+S004,2026-10-19,16:00,RStudio,Study,22,Weekday,True
+S005,2026-10-19,19:00,Preview,Study,34,Weekday,True
+S006,2026-10-19,21:00,Netflix,Entertainment,80,Weekday,True
+S007,2026-10-19,22:00,YouTube,Entertainment,30,Weekday,True
+S008,2026-10-20,09:00,Class materials,Classes,95,Weekday,True
+S009,2026-10-20,11:00,Class materials,Classes,95,Weekday,True
+S011,2026-10-20,16:00,RStudio,Study,36,Weekday,True
+S012,2026-10-20,19:00,YouTube,Entertainment,80,Weekday,True
+S013,2026-10-20,21:00,Netflix,Entertainment,81,Weekday,True
+S014,2026-10-20,22:00,YouTube,Entertainment,64,Weekday,True
+S015,2026-10-21,09:00,Class materials,Classes,51,Weekday,True
+S016,2026-10-21,11:00,Class materials,Classes,58,Weekday,True
+S018,2026-10-21,16:00,RStudio,Study,43,Weekday,True
+S019,2026-10-21,19:00,Preview,Study,33,Weekday,True
+S020,2026-10-21,21:00,Messages,Communication,35,Weekday,True
+S021,2026-10-21,22:00,Netflix,Entertainment,73,Weekday,True
+S022,2026-10-22,09:00,Class materials,Classes,125,Weekday,True
+S023,2026-10-22,11:00,Class materials,Classes,53,Weekday,True
+S025,2026-10-22,16:00,RStudio,Study,33,Weekday,True
+S026,2026-10-22,19:00,Messages,Communication,58,Weekday,True
+S027,2026-10-22,21:00,YouTube,Entertainment,73,Weekday,True
+S028,2026-10-22,22:00,Netflix,Entertainment,82,Weekday,True
+S029,2026-10-23,09:00,Class materials,Classes,109,Weekday,True
+S030,2026-10-23,11:00,Class materials,Classes,65,Weekday,True
+S032,2026-10-23,16:00,RStudio,Study,30,Weekday,True
+S033,2026-10-23,19:00,VS Code,Study,24,Weekday,True
+S034,2026-10-23,21:00,Safari,Other,428,Weekday,True
+S035,2026-10-23,22:00,Messages,Communication,29,Weekday,True
+S036,2026-10-24,09:00,Netflix,Entertainment,80,Weekend,True
+S037,2026-10-24,11:00,Messages,Communication,59,Weekend,True
+S038,2026-10-24,14:00,VS Code,Study,30,Weekend,True
+S039,2026-10-24,16:00,Preview,Study,36,Weekend,True
+S040,2026-10-24,19:00,Messages,Communication,75,Weekend,True
+S041,2026-10-24,21:00,YouTube,Entertainment,77,Weekend,True
+S042,2026-10-24,22:00,YouTube,Entertainment,80,Weekend,True
+S043,2026-10-25,09:00,YouTube,Entertainment,76,Weekend,True
+S044,2026-10-25,11:00,VS Code,Study,43,Weekend,True
+S045,2026-10-25,14:00,Preview,Study,35,Weekend,True
+S046,2026-10-25,16:00,Safari,Other,202,Weekend,True
+S047,2026-10-25,19:00,Messages,Communication,77,Weekend,True
+S048,2026-10-25,21:00,YouTube,Entertainment,82,Weekend,True
+S049,2026-10-25,22:00,Messages,Communication,68,Weekend,True
+S050,2026-10-26,09:00,Class materials,Classes,74,Weekday,True
+S051,2026-10-26,11:00,Class materials,Classes,99,Weekday,True
+S053,2026-10-26,16:00,RStudio,Study,24,Weekday,True
+S054,2026-10-26,19:00,RStudio,Study,55,Weekday,True
+S055,2026-10-26,21:00,RStudio,Study,23,Weekday,True
+S056,2026-10-26,22:00,RStudio,Study,41,Weekday,True
+S057,2026-10-27,09:00,Class materials,Classes,86,Weekday,True
+S058,2026-10-27,11:00,Class materials,Classes,125,Weekday,True
+S060,2026-10-27,16:00,RStudio,Study,46,Weekday,True
+S061,2026-10-27,19:00,VS Code,Study,47,Weekday,True
+S062,2026-10-27,21:00,YouTube,Entertainment,34,Weekday,True
+S063,2026-10-27,22:00,YouTube,Entertainment,39,Weekday,True
+S064,2026-10-28,09:00,Class materials,Classes,125,Weekday,True
+S065,2026-10-28,11:00,Class materials,Classes,72,Weekday,True
+S067,2026-10-28,16:00,RStudio,Study,52,Weekday,True
+S068,2026-10-28,19:00,RStudio,Study,54,Weekday,True
+S069,2026-10-28,21:00,Messages,Communication,51,Weekday,True
+S070,2026-10-28,22:00,YouTube,Entertainment,67,Weekday,True
+S071,2026-10-29,09:00,Class materials,Classes,46,Weekday,True
+S072,2026-10-29,11:00,Class materials,Classes,113,Weekday,True
+S074,2026-10-29,16:00,RStudio,Study,29,Weekday,True
+S075,2026-10-29,19:00,Preview,Study,23,Weekday,True
+S076,2026-10-29,21:00,RStudio,Study,39,Weekday,True
+S077,2026-10-29,22:00,YouTube,Entertainment,79,Weekday,True
+S078,2026-10-30,09:00,Class materials,Classes,120,Weekday,True
+S079,2026-10-30,11:00,Class materials,Classes,55,Weekday,True
+S081,2026-10-30,16:00,RStudio,Study,35,Weekday,True
+S082,2026-10-30,19:00,VS Code,Study,25,Weekday,True
+S083,2026-10-30,21:00,Netflix,Entertainment,59,Weekday,True
+S084,2026-10-30,22:00,Netflix,Entertainment,52,Weekday,True
+S085,2026-10-31,09:00,Netflix,Entertainment,58,Weekend,True
+S086,2026-10-31,11:00,YouTube,Entertainment,36,Weekend,True
+S087,2026-10-31,14:00,YouTube,Entertainment,43,Weekend,True
+S088,2026-10-31,16:00,Netflix,Entertainment,77,Weekend,True
+S089,2026-10-31,19:00,RStudio,Study,42,Weekend,True
+S090,2026-10-31,21:00,Netflix,Entertainment,46,Weekend,True
+S091,2026-10-31,22:00,YouTube,Entertainment,79,Weekend,True
+S092,2026-11-01,09:00,Netflix,Entertainment,82,Weekend,True
+S093,2026-11-01,11:00,Safari,Other,210,Weekend,True
+S094,2026-11-01,14:00,Preview,Study,26,Weekend,True
+S095,2026-11-01,16:00,Netflix,Entertainment,55,Weekend,True
+S096,2026-11-01,19:00,YouTube,Entertainment,61,Weekend,True
+S097,2026-11-01,21:00,Mail,Communication,75,Weekend,True
+S098,2026-11-01,22:00,Messages,Communication,33,Weekend,True
