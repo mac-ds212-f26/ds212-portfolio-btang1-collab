@@ -65,7 +65,6 @@ book:
       - pvj/pvj-01.qmd
 
     - part: "TidyTuesday"
-      chapters:
 
     - part: "Pre-Class Learnings"
       chapters:
