@@ -49,7 +49,8 @@ Download the data files linked in the **Code Links** area at the end of the tabl
 Read in the weather data in the data file you downloaded. Use relative file path after you move it to the instructed location.
 
 ```{r}
-
+library(tidyverse)
+weather <- read_csv("weather.csv")
 ```
 
 
@@ -58,7 +59,8 @@ Read in the weather data in the data file you downloaded. Use relative file path
 There is a variable that has values that don't make sense in the data context. Figure out which variable this is and clean it up by making those values missing using `na_if()`.
 
 ```{r}
-
+weather_clean <- weather |> 
+    mutate(PrecipYr = na_if(PrecipYr, 99999))
 ```
 
 
@@ -67,7 +69,14 @@ There is a variable that has values that don't make sense in the data context. F
 Create a variable called `dateInYear` that indicates the day of the year (1-365) for each case. (Jan 1 should be 1, and Dec 31 should be 365).
 
 ```{r}
+#Option 1
+weather_clean <- weather_clean |> 
+    arrange(Month, Day) |> 
+    mutate(dateInYear = 1:365)
 
+#Option 2
+weather_clean <- weather_clean |> 
+    mutate(dateInYear = yday(mdy(date)))
 ```
 
 
@@ -76,7 +85,17 @@ Create a variable called `dateInYear` that indicates the day of the year (1-365)
 Create a variable called `month_name` that shows the 3-letter abbreviation for each case.
 
 ```{r}
+# Option 1: via joins
+months <- tibble(
+    Month = 1:12,
+    month_name = month.abb
+)
+weather_clean <- weather_clean |> 
+    left_join(months)
 
+# Option 2: via vector subsetting
+weather |> 
+    mutate(month_name = month.abb[Month]) |> head()
 ```
 
 
@@ -85,7 +104,7 @@ Create a variable called `month_name` that shows the 3-letter abbreviation for e
 Save the wrangled data to the `data/processed/` folder using `write_csv()`. Name this file `weather_clean.csv`. Look up the documentation for this function by typing `?write_csv` in the Console. You'll need to write an appropriate relative path.
 
 ```{r}
-
+write_csv(weather_clean, file = "weather_clean.csv")
 ```
 
 
