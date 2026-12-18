@@ -425,10 +425,13 @@ get_single_imputation_ci <- function(single_imputation_model) {
 # pull the CI of a multiple imputation model
 get_multiple_imputation_ci <- function(multiple_imputation_models) {
   pooled_res <- mice::pool(multiple_imputation_models)
-  summ_pooled_res <- summary(pooled_res, conf.int = TRUE, conf.level = 0.95)
-  ci_lower <- summ_pooled_res |> filter(term == "x2_NA") |> pull(`2.5 %`)
-  ci_upper <- summ_pooled_res |> filter(term == "x2_NA") |> pull(`97.5 %`)
-  c(ci_lower, ci_upper)
+  summ_pooled_res <- summary(pooled_res)
+  row <- summ_pooled_res |> filter(term == "x2_NA")
+
+  # Calculate the pooled 95% confidence interval locally.
+  # This avoids relying on version-specific confidence interval column names.
+  margin <- qt(0.975, df = row$df) * row$std.error
+  c(row$estimate - margin, row$estimate + margin)
 }
 ```
 
@@ -486,4 +489,3 @@ bind_rows(ci_list) |>
 ## Done!
 
 - Check the ICA Instructions for how to (a) push your code to GitHub and (b) update your portfolio website
-
