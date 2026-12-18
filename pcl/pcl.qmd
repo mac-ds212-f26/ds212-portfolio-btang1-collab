@@ -9,3 +9,716 @@ title: "Pre-Class Learning Summaries"
 ## Quarto
 
 ![from qmd4sci.njtierney.com](0810-quarto.jpeg)
+
+---
+title: "Intermediate Data Science: Course Summary"
+author: "Bowen Tang"
+format:
+  html:
+    toc: true
+    toc-depth: 2
+    code-copy: true
+    embed-resources: true
+    page-layout: full
+---
+
+# Introduction
+
+This page summarizes the important concepts, methods, and
+programming skills covered in COMP/STAT 212: Intermediate
+Data Science at Macalester College.
+
+# 01. Introduction
+
+[Course material](https://hash-mac.github.io/ds212site-f26/activities/01-introductions.html)
+
+Data science requires both practical knowledge and a foundational
+understanding of how data and programming tools work.
+
+A data frame in R is a named list of equal-length columns.
+
+| Function | Purpose |
+|---|---|
+| `filter()` | Filter rows |
+| `select()` | Select columns |
+| `mutate()` | Create or modify variables |
+| `arrange()` | Sort observations |
+| `group_by()` | Group observations |
+| `summarise()` | Calculate summary statistics |
+| `count()` | Count observations |
+| `left_join()` | Combine datasets |
+| `pivot_longer()` | Convert wide data to long data |
+| `pivot_wider()` | Convert long data to wide data |
+
+```r
+library(tidyverse)
+
+mtcars |>
+  group_by(cyl) |>
+  summarise(avg_mpg = mean(mpg))
+```
+
+# 03. Advanced Data Visualization
+
+[Course material](https://hash-mac.github.io/ds212site-f26/activities/03-adv-ggplot.html)
+
+The `ggplot2` package uses the grammar of graphics to construct
+visualizations through multiple layers.
+
+- `aes()`: Maps variables to visual properties.
+- `geom_point()`: Shows relationships between variables.
+- `geom_line()`: Shows trends over ordered observations.
+- `geom_col()`: Compares numerical values.
+- `geom_linerange()`: Displays intervals.
+- `facet_wrap()`: Produces separate plots for groups.
+- `theme()`: Customizes appearance.
+
+Aesthetic mappings belong inside `aes()`, while fixed
+visual properties belong outside it.
+
+```r
+ggplot(mtcars, aes(x = wt, y = mpg)) +
+  geom_point(color = "steelblue") +
+  geom_smooth(method = "lm") +
+  labs(
+    title = "Weight and Fuel Efficiency",
+    x = "Weight",
+    y = "Miles per Gallon"
+  ) +
+  theme_minimal()
+```
+
+# 04. Advanced Spatial Visualization
+
+[Course material](https://hash-mac.github.io/ds212site-f26/activities/04-adv-maps-1.html)
+
+Spatial data describes geographic locations and their attributes.
+
+## Important Concepts
+
+- Vector data: points, lines, and polygons.
+- Raster data: geographic information represented by grid cells.
+- CRS: Coordinate Reference System.
+- Spatial join: Combining data based on geographic relationships.
+
+| Function | Purpose |
+|---|---|
+| `st_read()` | Read spatial data |
+| `st_crs()` | Examine the CRS |
+| `st_transform()` | Transform coordinates |
+| `st_as_sf()` | Convert data to spatial features |
+| `st_join()` | Perform spatial joins |
+| `geom_sf()` | Visualize spatial features |
+
+```r
+library(sf)
+
+cities <- data.frame(
+  city = c("Saint Paul", "Minneapolis"),
+  longitude = c(-93.09, -93.27),
+  latitude = c(44.95, 44.98)
+)
+
+cities_sf <- st_as_sf(
+  cities,
+  coords = c("longitude", "latitude"),
+  crs = 4326
+)
+
+cities_projected <- st_transform(cities_sf, 26915)
+```
+
+Spatial datasets should have compatible coordinate systems
+before spatial operations.
+
+# 06. Advanced Data Wrangling I
+
+[Course material](https://hash-mac.github.io/ds212site-f26/activities/06-wrangling-1.html)
+
+Different data types require different transformation methods.
+
+## Logical Operators
+
+| Operator | Meaning |
+|---|---|
+| `==` | Equal to |
+| `!=` | Not equal to |
+| `&` | AND |
+| `|` | OR |
+| `!` | NOT |
+| `%in%` | Membership in a set |
+
+```r
+mtcars |>
+  filter(cyl %in% c(4, 6), mpg > 20)
+```
+
+## Date Manipulation
+
+```r
+library(lubridate)
+
+date <- ymd("2026-12-18")
+
+year(date)
+month(date)
+day(date)
+```
+
+## Factor Manipulation
+
+```r
+library(forcats)
+
+rating <- factor(c("Medium", "High", "Low"))
+
+fct_relevel(rating, "Low", "Medium", "High")
+```
+
+Vector recycling occurs when R repeats shorter vectors during
+vectorized operations. Unintended recycling can produce
+incorrect results.
+
+# 07. Advanced Data Wrangling II
+
+[Course material](https://hash-mac.github.io/ds212site-f26/activities/07-wrangling-2.html)
+
+The `stringr` package provides tools for manipulating strings
+and identifying text patterns.
+
+| Function | Purpose |
+|---|---|
+| `str_detect()` | Detect a pattern |
+| `str_extract()` | Extract matching text |
+| `str_replace()` | Replace the first match |
+| `str_replace_all()` | Replace all matches |
+| `str_count()` | Count matches |
+| `str_split()` | Split a string |
+| `str_sub()` | Extract a substring |
+
+## Regular Expressions
+
+| Pattern | Meaning |
+|---|---|
+| `[0-9]` | A digit |
+| `[A-Z]` | An uppercase letter |
+| `+` | One or more occurrences |
+| `*` | Zero or more occurrences |
+| `?` | Optional occurrence |
+| `^` | Beginning of a string |
+| `$` | End of a string |
+| `{3}` | Exactly three occurrences |
+
+```r
+library(stringr)
+
+orders <- c("ORD-101", "ORD-102", "INVALID")
+
+str_detect(orders, "^ORD-[0-9]{3}$")
+str_extract(orders, "[0-9]+")
+```
+
+Regular expressions are useful for cleaning identifiers,
+extracting information, and analyzing text data.
+
+# 08. Missing Data
+
+[Course material](https://hash-mac.github.io/ds212site-f26/activities/08-missing-data.html)
+
+Missing data can be explicit, such as an `NA` value, or implicit,
+such as an expected observation being absent.
+
+## Missing Data Mechanisms
+
+| Mechanism | Meaning |
+|---|---|
+| MCAR | Missingness is unrelated to study values |
+| MAR | Missingness depends on observed information |
+| MNAR | Missingness depends on unobserved information |
+
+```r
+scores <- c(90, 85, NA, 95, NA)
+
+sum(is.na(scores))
+mean(is.na(scores))
+mean(scores, na.rm = TRUE)
+```
+
+Important approaches include:
+
+- Investigating missing data patterns.
+- Removing incomplete observations when justified.
+- Single imputation.
+- Multiple imputation.
+- Simulation studies.
+
+Multiple imputation incorporates uncertainty about missing
+values rather than treating one estimated value as certain.
+
+Missing values should not automatically be replaced with zero.
+
+# 09. Functions
+
+[Course material](https://hash-mac.github.io/ds212site-f26/activities/09-functions.html)
+
+Functions make code reusable, readable, and easier to maintain.
+
+```r
+calculate_average <- function(x) {
+  mean(x, na.rm = TRUE)
+}
+
+calculate_average(c(80, 90, 100, NA))
+```
+
+## Conditional Statements
+
+```r
+classify_score <- function(score) {
+  if (score >= 90) {
+    "High"
+  } else if (score >= 70) {
+    "Medium"
+  } else {
+    "Low"
+  }
+}
+
+classify_score(85)
+```
+
+## Functions with Tidy Evaluation
+
+```r
+library(dplyr)
+
+group_average <- function(data, group, value) {
+  data |>
+    group_by({{ group }}) |>
+    summarise(
+      average = mean({{ value }}, na.rm = TRUE),
+      .groups = "drop"
+    )
+}
+
+group_average(mtcars, cyl, mpg)
+```
+
+Functions should have clearly defined inputs, outputs, and
+responsibilities.
+
+# 10. Base R
+
+[Course material](https://hash-mac.github.io/ds212site-f26/activities/10-base-r.html)
+
+## Data Structures
+
+| Structure | Description |
+|---|---|
+| Vector | Elements of the same atomic type |
+| List | Objects of potentially different types |
+| Matrix | Two-dimensional structure |
+| Array | Multidimensional structure |
+| Data frame | Named, equal-length columns |
+
+## Indexing
+
+```r
+x <- c(10, 20, 30, 40)
+
+x[1]
+x[-1]
+x[x > 20]
+```
+
+## Extracting List Elements
+
+```r
+student <- list(
+  name = "Bowen",
+  score = 95
+)
+
+student["score"]
+student[["score"]]
+student$score
+```
+
+`[]` selects a subset, while `[[]]` extracts an individual
+element.
+
+Useful debugging functions include `str()`, `print()`,
+`class()`, `browser()`, and `stop()`.
+
+# 11. Iteration I
+
+[Course material](https://hash-mac.github.io/ds212site-f26/activities/11-iteration-1.html)
+
+Iteration allows the same procedure to be applied repeatedly.
+
+## For Loops
+
+```r
+numbers <- c(1, 2, 3, 4, 5)
+
+result <- numeric(length(numbers))
+
+for (i in seq_along(numbers)) {
+  result[i] <- numbers[i]^2
+}
+
+result
+```
+
+Preallocating storage improves efficiency by avoiding
+repeated expansion of vectors.
+
+## Across Multiple Columns
+
+```r
+library(dplyr)
+
+mtcars |>
+  summarise(
+    across(c(mpg, hp, wt), mean)
+  )
+```
+
+Vectorized functions are often preferable to writing explicit
+loops for simple operations.
+
+# 12. Iteration II
+
+[Course material](https://hash-mac.github.io/ds212site-f26/activities/12-iteration-2.html)
+
+The `purrr` package provides functional programming tools.
+
+| Function | Output or purpose |
+|---|---|
+| `map()` | List |
+| `map_dbl()` | Numeric vector |
+| `map_chr()` | Character vector |
+| `map_lgl()` | Logical vector |
+| `map2()` | Iterate over two inputs |
+| `pmap()` | Iterate over multiple inputs |
+| `walk()` | Perform side effects |
+
+```r
+library(purrr)
+
+map_dbl(mtcars, mean)
+
+map2_dbl(
+  c(1, 2, 3),
+  c(4, 5, 6),
+  ~ .x + .y
+)
+```
+
+Use `map()` when results need to be saved and `walk()` when
+performing an action such as printing or saving files.
+
+# 13. APIs I: JSON
+
+[Course material](https://hash-mac.github.io/ds212site-f26/activities/13-apis.html)
+
+JSON is a common format for exchanging structured information
+between applications.
+
+JSON objects contain key-value pairs, while arrays contain
+ordered collections.
+
+```r
+library(jsonlite)
+
+json_text <- '{
+  "name": "Bowen",
+  "scores": [90, 95, 100]
+}'
+
+data <- fromJSON(json_text)
+
+str(data)
+data$scores
+```
+
+Nested JSON data often needs to be transformed into a
+rectangular data frame before analysis.
+
+Useful functions include `fromJSON()`, `str()`,
+`unnest_longer()`, and `unnest_wider()`.
+
+# 14. APIs II
+
+[Course material](https://hash-mac.github.io/ds212site-f26/activities/14-apis-2.html)
+
+An Application Programming Interface (API) allows programs
+to communicate and retrieve information from external services.
+
+## API Workflow
+
+1. Read the API documentation.
+2. Identify the endpoint and parameters.
+3. Authenticate if required.
+4. Send a request.
+5. Parse the response.
+6. Validate and transform the data.
+
+```r
+library(httr2)
+
+request_obj <- request(
+  "https://api.worldbank.org/v2/country/USA/indicator/SP.POP.TOTL"
+) |>
+  req_url_query(
+    format = "json",
+    date = "2020:2024"
+  )
+
+response <- req_perform(request_obj)
+
+data <- resp_body_json(response)
+```
+
+API keys should be stored securely outside source code.
+Always consider pagination, rate limits, and request errors.
+
+# 15. Web Scraping
+
+[Course material](https://hash-mac.github.io/ds212site-f26/activities/15-scraping.html)
+
+Web scraping extracts information from HTML pages using CSS
+selectors.
+
+| Function | Purpose |
+|---|---|
+| `read_html()` | Read HTML |
+| `html_elements()` | Select HTML elements |
+| `html_text2()` | Extract readable text |
+| `html_attr()` | Extract attributes |
+
+```r
+library(rvest)
+
+page <- read_html(
+  '<h2>Data Science</h2>
+   <a href="/course">Course Page</a>'
+)
+
+page |>
+  html_elements("h2") |>
+  html_text2()
+
+page |>
+  html_elements("a") |>
+  html_attr("href")
+```
+
+Web scraping should respect website policies, privacy, and
+reasonable request limits.
+
+# 16. Databases and SQL
+
+[Course material](https://hash-mac.github.io/ds212site-f26/activities/16-databases.html)
+
+Relational databases organize data into tables connected
+through keys.
+
+## SQL and dplyr
+
+| SQL | R |
+|---|---|
+| `SELECT` | `select()` |
+| `WHERE` | `filter()` |
+| `GROUP BY` | `group_by()` |
+| `ORDER BY` | `arrange()` |
+| `AVG()` | `mean()` |
+| `COUNT(*)` | `n()` |
+| `LEFT JOIN` | `left_join()` |
+
+```sql
+SELECT category,
+       COUNT(*) AS total_sessions,
+       AVG(minutes) AS average_minutes
+FROM study_sessions
+GROUP BY category
+ORDER BY average_minutes DESC;
+```
+
+## Connecting R to a Database
+
+```r
+library(DBI)
+library(dplyr)
+
+con <- dbConnect(
+  duckdb::duckdb(),
+  dbdir = ":memory:"
+)
+
+dbWriteTable(con, "cars", mtcars)
+
+query <- tbl(con, "cars") |>
+  group_by(cyl) |>
+  summarise(avg_mpg = mean(mpg, na.rm = TRUE))
+
+show_query(query)
+collect(query)
+
+dbDisconnect(con, shutdown = TRUE)
+```
+
+SQL allows analysis to take place inside the database without
+loading all records into R.
+
+# 17. Effective Data Visualization
+
+[Course material](https://hash-mac.github.io/ds212site-f26/activities/17-present-viz.html)
+
+Effective visualization communicates meaningful information
+rather than simply displaying data.
+
+## Presentation Framework
+
+1. Motivation: Explain why the question matters.
+2. Orientation: Explain the axes, units, and visual encodings.
+3. Highlights: Identify important patterns and comparisons.
+4. Interpretation: Explain what the evidence means.
+
+Good visualizations should have:
+
+- Clear titles and labels.
+- Appropriate chart types.
+- Readable and accessible colors.
+- Consistent scales.
+- Relevant context.
+- Minimal unnecessary information.
+
+Correlation should not automatically be interpreted as
+causation.
+
+# 18. Interactive Visualization
+
+[Course material](https://hash-mac.github.io/ds212site-f26/activities/18-interactive-viz.html)
+
+Interactive visualization allows users to explore information
+through filters, selections, zooming, and hover effects.
+
+## Shiny
+
+A Shiny application consists of a user interface, server logic,
+and reactive connections between inputs and outputs.
+
+```r
+library(shiny)
+library(ggplot2)
+
+ui <- fluidPage(
+  selectInput(
+    "cyl",
+    "Select Cylinders",
+    choices = c(4, 6, 8)
+  ),
+  plotOutput("plot")
+)
+
+server <- function(input, output) {
+  output$plot <- renderPlot({
+    filtered <- subset(
+      mtcars,
+      cyl == as.numeric(input$cyl)
+    )
+
+    ggplot(filtered, aes(wt, mpg)) +
+      geom_point(color = "steelblue") +
+      theme_minimal()
+  })
+}
+
+shinyApp(ui, server)
+```
+
+The `plotly` package can also convert suitable ggplot
+visualizations into interactive graphics.
+
+A conventional Shiny application requires separate R hosting,
+rather than GitHub Pages alone.
+
+# 19. Code and Data Quality
+
+[Course material — Spring 2026 equivalent](https://hash-mac.github.io/stat212site-sp26/activities/19-code-data-quality.html)
+
+## Code Quality
+
+- Avoid repeating code unnecessarily.
+- Use meaningful variable and function names.
+- Write small, reusable functions.
+- Test normal and unusual cases.
+- Use relative file paths.
+- Ensure reproducibility.
+
+## Data Quality
+
+- Check missing values.
+- Identify duplicate observations.
+- Verify variable types and units.
+- Validate join keys.
+- Check the number of rows after transformations.
+- Visualize data to identify unexpected patterns.
+
+## Join Quality Example
+
+```r
+library(dplyr)
+
+orders <- tibble(
+  order_id = c(101, 102, 103),
+  customer = c("A", "B", "A")
+)
+
+customers <- tibble(
+  customer = c("A", "A", "B")
+)
+
+result <- left_join(
+  orders,
+  customers,
+  by = "customer",
+  relationship = "many-to-many"
+)
+
+nrow(orders)  # 3
+nrow(result)  # 5
+```
+
+Duplicate join keys can cause unexpected row multiplication.
+Always verify the relationship between datasets before joining.
+
+# Course Summary
+
+| Topic | Main Tools |
+|---|---|
+| Data Wrangling | dplyr, tidyr |
+| Visualization | ggplot2 |
+| Spatial Analysis | sf, leaflet |
+| Text Processing | stringr, regex |
+| Missing Data | naniar, tidyr |
+| Programming | Functions, Base R |
+| Iteration | for loops, purrr |
+| APIs | httr2, jsonlite |
+| Web Scraping | rvest |
+| Databases | SQL, DBI, DuckDB |
+| Interactive Visualization | Shiny, plotly |
+| Quality Control | Testing, validation, reproducibility |
+
+# References
+
+Macalester College.
+[COMP/STAT 212: Intermediate Data Science, Fall 2026](https://hash-mac.github.io/ds212site-f26/).
+
+This page contains summarized course concepts and illustrative
+code examples.
+
+
+
+
