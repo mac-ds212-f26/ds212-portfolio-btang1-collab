@@ -545,29 +545,6 @@ GROUP BY category
 ORDER BY average_minutes DESC;
 ```
 
-## Connecting R to a Database
-
-```r
-library(DBI)
-library(dplyr)
-
-con <- dbConnect(
-  duckdb::duckdb(),
-  dbdir = ":memory:"
-)
-
-dbWriteTable(con, "cars", mtcars)
-
-query <- tbl(con, "cars") |>
-  group_by(cyl) |>
-  summarise(avg_mpg = mean(mpg, na.rm = TRUE))
-
-show_query(query)
-collect(query)
-
-dbDisconnect(con, shutdown = TRUE)
-```
-
 SQL allows analysis to take place inside the database without
 loading all records into R.
 
@@ -577,25 +554,6 @@ loading all records into R.
 
 Effective visualization communicates meaningful information
 rather than simply displaying data.
-
-## Presentation Framework
-
-1. Motivation: Explain why the question matters.
-2. Orientation: Explain the axes, units, and visual encodings.
-3. Highlights: Identify important patterns and comparisons.
-4. Interpretation: Explain what the evidence means.
-
-Good visualizations should have:
-
-- Clear titles and labels.
-- Appropriate chart types.
-- Readable and accessible colors.
-- Consistent scales.
-- Relevant context.
-- Minimal unnecessary information.
-
-Correlation should not automatically be interpreted as
-causation.
 
 # 18. Interactive Visualization
 
@@ -609,115 +567,13 @@ through filters, selections, zooming, and hover effects.
 A Shiny application consists of a user interface, server logic,
 and reactive connections between inputs and outputs.
 
-```r
-library(shiny)
-library(ggplot2)
-
-ui <- fluidPage(
-  selectInput(
-    "cyl",
-    "Select Cylinders",
-    choices = c(4, 6, 8)
-  ),
-  plotOutput("plot")
-)
-
-server <- function(input, output) {
-  output$plot <- renderPlot({
-    filtered <- subset(
-      mtcars,
-      cyl == as.numeric(input$cyl)
-    )
-
-    ggplot(filtered, aes(wt, mpg)) +
-      geom_point(color = "steelblue") +
-      theme_minimal()
-  })
-}
-
-shinyApp(ui, server)
-```
-
 The `plotly` package can also convert suitable ggplot
 visualizations into interactive graphics.
 
 A conventional Shiny application requires separate R hosting,
 rather than GitHub Pages alone.
 
-# 19. Code and Data Quality
 
-[Course material — Spring 2026 equivalent](https://hash-mac.github.io/stat212site-sp26/activities/19-code-data-quality.html)
-
-## Code Quality
-
-- Avoid repeating code unnecessarily.
-- Use meaningful variable and function names.
-- Write small, reusable functions.
-- Test normal and unusual cases.
-- Use relative file paths.
-- Ensure reproducibility.
-
-## Data Quality
-
-- Check missing values.
-- Identify duplicate observations.
-- Verify variable types and units.
-- Validate join keys.
-- Check the number of rows after transformations.
-- Visualize data to identify unexpected patterns.
-
-## Join Quality Example
-
-```r
-library(dplyr)
-
-orders <- tibble(
-  order_id = c(101, 102, 103),
-  customer = c("A", "B", "A")
-)
-
-customers <- tibble(
-  customer = c("A", "A", "B")
-)
-
-result <- left_join(
-  orders,
-  customers,
-  by = "customer",
-  relationship = "many-to-many"
-)
-
-nrow(orders)  # 3
-nrow(result)  # 5
-```
-
-Duplicate join keys can cause unexpected row multiplication.
-Always verify the relationship between datasets before joining.
-
-# Course Summary
-
-| Topic | Main Tools |
-|---|---|
-| Data Wrangling | dplyr, tidyr |
-| Visualization | ggplot2 |
-| Spatial Analysis | sf, leaflet |
-| Text Processing | stringr, regex |
-| Missing Data | naniar, tidyr |
-| Programming | Functions, Base R |
-| Iteration | for loops, purrr |
-| APIs | httr2, jsonlite |
-| Web Scraping | rvest |
-| Databases | SQL, DBI, DuckDB |
-| Interactive Visualization | Shiny, plotly |
-| Quality Control | Testing, validation, reproducibility |
-
-# References
-
-Macalester College.
-[COMP/STAT 212: Intermediate Data Science, Fall 2026](https://hash-mac.github.io/ds212site-f26/).
-
-This page contains summarized course concepts and illustrative
-code examples.
 
 
 
