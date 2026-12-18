@@ -24,7 +24,6 @@ format:
 
 # 01. Introduction
 
-[Course material](https://hash-mac.github.io/ds212site-f26/activities/01-introductions.html)
 
 Data science requires both practical knowledge and a foundational
 understanding of how data and programming tools work.
@@ -54,7 +53,6 @@ mtcars |>
 
 # 03. Advanced Data Visualization
 
-[Course material](https://hash-mac.github.io/ds212site-f26/activities/03-adv-ggplot.html)
 
 The `ggplot2` package uses the grammar of graphics to construct
 visualizations through multiple layers.
@@ -84,7 +82,6 @@ ggplot(mtcars, aes(x = wt, y = mpg)) +
 
 # 04. Advanced Spatial Visualization
 
-[Course material](https://hash-mac.github.io/ds212site-f26/activities/04-adv-maps-1.html)
 
 Spatial data describes geographic locations and their attributes.
 
@@ -127,7 +124,6 @@ before spatial operations.
 
 # 06. Advanced Data Wrangling I
 
-[Course material](https://hash-mac.github.io/ds212site-f26/activities/06-wrangling-1.html)
 
 Different data types require different transformation methods.
 
@@ -175,7 +171,6 @@ incorrect results.
 
 # 07. Advanced Data Wrangling II
 
-[Course material](https://hash-mac.github.io/ds212site-f26/activities/07-wrangling-2.html)
 
 The `stringr` package provides tools for manipulating strings
 and identifying text patterns.
@@ -217,7 +212,6 @@ extracting information, and analyzing text data.
 
 # 08. Missing Data
 
-[Course material](https://hash-mac.github.io/ds212site-f26/activities/08-missing-data.html)
 
 Missing data can be explicit, such as an `NA` value, or implicit,
 such as an expected observation being absent.
@@ -253,7 +247,6 @@ Missing values should not automatically be replaced with zero.
 
 # 09. Functions
 
-[Course material](https://hash-mac.github.io/ds212site-f26/activities/09-functions.html)
 
 Functions make code reusable, readable, and easier to maintain.
 
@@ -303,7 +296,6 @@ responsibilities.
 
 # 10. Base R
 
-[Course material](https://hash-mac.github.io/ds212site-f26/activities/10-base-r.html)
 
 ## Data Structures
 
@@ -346,7 +338,6 @@ Useful debugging functions include `str()`, `print()`,
 
 # 11. Iteration I
 
-[Course material](https://hash-mac.github.io/ds212site-f26/activities/11-iteration-1.html)
 
 Iteration allows the same procedure to be applied repeatedly.
 
@@ -383,7 +374,6 @@ loops for simple operations.
 
 # 12. Iteration II
 
-[Course material](https://hash-mac.github.io/ds212site-f26/activities/12-iteration-2.html)
 
 The `purrr` package provides functional programming tools.
 
@@ -414,7 +404,6 @@ performing an action such as printing or saving files.
 
 # 13. APIs I: JSON
 
-[Course material](https://hash-mac.github.io/ds212site-f26/activities/13-apis.html)
 
 JSON is a common format for exchanging structured information
 between applications.
@@ -444,7 +433,6 @@ Useful functions include `fromJSON()`, `str()`,
 
 # 14. APIs II
 
-[Course material](https://hash-mac.github.io/ds212site-f26/activities/14-apis-2.html)
 
 An Application Programming Interface (API) allows programs
 to communicate and retrieve information from external services.
@@ -479,7 +467,6 @@ Always consider pagination, rate limits, and request errors.
 
 # 15. Web Scraping
 
-[Course material](https://hash-mac.github.io/ds212site-f26/activities/15-scraping.html)
 
 Web scraping extracts information from HTML pages using CSS
 selectors.
@@ -513,7 +500,6 @@ reasonable request limits.
 
 # 16. Databases and SQL
 
-[Course material](https://hash-mac.github.io/ds212site-f26/activities/16-databases.html)
 
 Relational databases organize data into tables connected
 through keys.
@@ -544,14 +530,12 @@ loading all records into R.
 
 # 17. Effective Data Visualization
 
-[Course material](https://hash-mac.github.io/ds212site-f26/activities/17-present-viz.html)
 
 Effective visualization communicates meaningful information
 rather than simply displaying data.
 
 # 18. Interactive Visualization
 
-[Course material](https://hash-mac.github.io/ds212site-f26/activities/18-interactive-viz.html)
 
 Interactive visualization allows users to explore information
 through filters, selections, zooming, and hover effects.
