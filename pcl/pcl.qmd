@@ -22,12 +22,6 @@ format:
     page-layout: full
 ---
 
-# Introduction
-
-This page summarizes the important concepts, methods, and
-programming skills covered in COMP/STAT 212: Intermediate
-Data Science at Macalester College.
-
 # 01. Introduction
 
 [Course material](https://hash-mac.github.io/ds212site-f26/activities/01-introductions.html)

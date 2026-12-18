@@ -1,0 +1,163 @@
+---
+title: "extra-tidyTuesday"
+format: html
+---
+
+
+
+```{r}
+library(tidyverse)
+library(maps)
+
+
+base_url <- paste0(
+  "https://raw.githubusercontent.com/rfordatascience/tidytuesday/",
+  "main/data/2026/2026-11-03/"
+)
+
+languages <- read_csv(
+  paste0(base_url, "grambank_languages.csv"),
+  show_col_types = FALSE
+)
+
+parameters <- read_csv(
+  paste0(base_url, "grambank_parameters.csv"),
+  show_col_types = FALSE
+)
+
+values <- read_csv(
+  paste0(base_url, "grambank_values.csv"),
+  show_col_types = FALSE
+)
+
+
+parameters |>
+  filter(parameter_id == "GB051") |>
+  select(parameter_id, feature_name) |>
+  print()
+
+
+gender <- values |>
+  filter(parameter_id == "GB051", value %in% c(0, 1)) |>
+  inner_join(
+    languages,
+    by = "language_id",
+    relationship = "one-to-one"
+  ) |>
+  mutate(
+    noun_gender = factor(
+      value,
+      levels = c(1, 0),
+      labels = c("Yes", "No")
+    )
+  )
+
+
+regional_summary <- gender |>
+  filter(!is.na(macroarea)) |>
+  group_by(macroarea) |>
+  summarise(
+    with_gender = sum(value == 1),
+    total_recorded = n(),
+    percent = round(100 * with_gender / total_recorded, 1),
+    .groups = "drop"
+  ) |>
+  arrange(desc(percent))
+
+print(regional_summary)
+
+
+languages_with_gender <- gender |>
+  filter(value == 1) |>
+  select(language_name, macroarea, family_name) |>
+  arrange(macroarea, language_name)
+
+print(languages_with_gender)
+
+
+world <- map_data("world") |>
+  filter(region != "Antarctica")
+
+map_points <- gender |>
+  filter(is.finite(longitude), is.finite(latitude)) |>
+  arrange(value)
+
+
+gender_map <- ggplot() +
+  geom_polygon(
+    data = world,
+    aes(x = long, y = lat, group = group),
+    fill = "grey95",
+    color = "grey80",
+    linewidth = 0.2
+  ) +
+  geom_point(
+    data = map_points,
+    aes(x = longitude, y = latitude, color = noun_gender),
+    size = 1,
+    alpha = 0.4
+  ) +
+  scale_color_manual(
+    name = "Masculine/feminine noun genders",
+    values = c(
+      "Yes" = "#0072B2",
+      "No" = "#D55E00"
+    ),
+    drop = FALSE
+  ) +
+  coord_fixed(
+    xlim = c(-183, 183),
+    ylim = c(-60, 87),
+    expand = FALSE
+  ) +
+  labs(
+    title = "Where do languages have masculine and feminine noun genders?",
+    subtitle = paste0(
+      "Among recorded varieties, Australia has the highest share (33%) ",
+      "and Papunesia the lowest (10%).\n",
+      "Each dot represents a language variety; overlapping dots appear darker."
+    ),
+    caption = "By Bowen Tang | Source: Grambank via TidyTuesday"
+  ) +
+  guides(
+    color = guide_legend(
+      override.aes = list(size = 3, alpha = 1)
+    )
+  ) +
+  theme_void() +
+  theme(
+    plot.title.position = "plot",
+    plot.title = element_text(
+      size = 14,
+      face = "bold",
+      margin = margin(b = 6)
+    ),
+    plot.subtitle = element_text(
+      size = 9,
+      color = "grey35",
+      margin = margin(b = 10)
+    ),
+    legend.position = "bottom",
+    legend.title = element_text(size = 10),
+    legend.text = element_text(size = 9),
+    plot.caption = element_text(
+      size = 9,
+      color = "grey45",
+      hjust = 0
+    ),
+    plot.margin = margin(15, 15, 15, 15)
+  )
+
+print(gender_map)
+
+
+ggsave(
+  filename = "grambank-noun-gender.png",
+  plot = gender_map,
+  width = 14,
+  height = 7.5,
+  dpi = 300,
+  bg = "white"
+)
+```
+
