@@ -1,0 +1,208 @@
+---
+title: "Hourly laptop use"
+author: "Bowen Tang"
+date: 2026-11-27
+format:
+  html:
+    embed-resources: true
+    page-layout: full
+    code-fold: true
+    code-summary: "Show R code"
+execute:
+  echo: true
+  warning: false
+  message: false
+---
+
+**Dataset:** [CSV (.csv)](AppleScreenTime.csv)
+
+The supplied dataset contains simulated session records; durations are assigned to the hour when each session starts.
+
+```{r}
+#| label: hourly-laptop-use
+#| warning: false
+#| message: false
+#| fig-width: 15
+#| fig-height: 9
+#| out-width: "100%"
+
+library(tidyverse)
+
+# Read the data
+usage <- read_csv("AppleScreenTime.csv")
+
+# Define activity categories
+categories <- c(
+  "Classes",
+  "Study",
+  "Entertainment",
+  "Communication",
+  "Other"
+)
+
+# Clean the data
+usage <- usage |>
+  mutate(
+    date = as.Date(date),
+    hour = as.integer(str_sub(as.character(start_time), 1, 2)),
+    category = factor(category, levels = categories)
+  )
+
+# Calculate the number of days
+total_days <- n_distinct(usage$date)
+
+# Calculate average daily usage by hour and activity
+hourly <- usage |>
+  group_by(hour, category) |>
+  summarise(
+    total_minutes = sum(duration_min),
+    .groups = "drop"
+  ) |>
+  complete(
+    hour = 0:23,
+    category,
+    fill = list(total_minutes = 0)
+  ) |>
+  mutate(
+    avg_minutes = total_minutes / total_days
+  )
+
+# Calculate total average usage for each hour
+hour_totals <- hourly |>
+  group_by(hour) |>
+  summarise(
+    total = sum(avg_minutes),
+    .groups = "drop"
+  )
+
+# Define colors
+category_colors <- c(
+  "Classes" = "#0072B2",
+  "Study" = "#56B4E9",
+  "Entertainment" = "#E69F00",
+  "Communication" = "#009E73",
+  "Other" = "#CC79A7"
+)
+
+# Create the stacked bar chart
+p <- ggplot(hourly, aes(
+  x = hour,
+  y = avg_minutes,
+  fill = category
+)) +
+  geom_col(
+    width = 0.75,
+    position = position_stack(reverse = TRUE)
+  ) +
+
+  # Add total minutes above each bar
+  geom_text(
+    data = hour_totals |> filter(total > 0),
+    aes(
+      x = hour,
+      y = total,
+      label = floor(total + 0.5)
+    ),
+    inherit.aes = FALSE,
+    vjust = -0.5,
+    size = 4,
+    color = "#243B53"
+  ) +
+
+  # Customize colors
+  scale_fill_manual(
+    values = category_colors,
+    labels = c(
+      "Classes",
+      "Study / homework",
+      "Entertainment",
+      "Communication",
+      "Other"
+    )
+  ) +
+
+  # Customize x-axis
+  scale_x_continuous(
+    breaks = 0:23,
+    labels = c(
+      "12\nam", as.character(1:11),
+      "12\npm", as.character(1:11)
+    )
+  ) +
+
+  # Customize y-axis
+  scale_y_continuous(
+    expand = expansion(mult = c(0, 0.12))
+  ) +
+
+  # Add titles and caption
+  labs(
+    title = "Average daily laptop usage by session start hour and activity",
+    subtitle = "Laptop usage peaks at 9 pm, with entertainment contributing the most at that hour.",
+    x = NULL,
+    y = "Total session minutes per day",
+    fill = NULL,
+    caption = paste0(
+      "Created by Bowen Tang on November 27, 2026. ","Source: Apple Screen Time (supplied simulated dataset).\n",
+      "The chart covers ", total_days, " days, from ",
+      format(min(usage$date), "%b %d, %Y"),
+      " to ",
+      format(max(usage$date), "%b %d, %Y"),
+      ". Durations are grouped by activity and start hour."
+    )
+  ) +
+
+  # Customize the theme
+  theme_minimal(base_size = 14) +
+  theme(
+    plot.title = element_text(
+      size = 22,
+      face = "bold",
+      color = "#243B53"
+    ),
+    plot.subtitle = element_text(
+      size = 15,
+      color = "#43566A",
+      margin = margin(b = 15)
+    ),
+    legend.position = "top",
+    legend.text = element_text(size = 12),
+    panel.grid.major.x = element_blank(),
+    panel.grid.minor = element_blank(),
+    panel.grid.major.y = element_line(
+      color = "#E1E7ED"
+    ),
+    axis.text = element_text(
+      color = "#43566A"
+    ),
+    axis.title.y = element_text(
+      margin = margin(r = 10)
+    ),
+    plot.caption = element_text(
+      hjust = 0,
+      size = 11,
+      color = "#43566A",
+      margin = margin(t = 20)
+    ),
+    plot.margin = margin(20, 20, 20, 20),
+    plot.background = element_rect(
+      fill = "white",
+      color = NA
+    )
+  )
+
+# Display the chart
+p
+
+# Save the chart
+dir.create("results", showWarnings = FALSE)
+
+ggsave(
+  "results/v7_hourly_stacked.png",
+  plot = p,
+  width = 15,
+  height = 9,
+  dpi = 160,
+  bg = "white"
+)
+```
